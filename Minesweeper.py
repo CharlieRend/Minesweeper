@@ -369,12 +369,33 @@ def main():
         while leave == False:
             p = 1
     finally:
+        Leaderboard()
         # Adds the option to play again or to quit
         q = input("f\nHey {username}, hope you enjoyed playing!\nWould you like to play again? (y/n)\n")
         if q.lower() == 'y':
             main()
         else:
             quit()
+
+
+def Leaderboard():
+    global username
+    global h
+    global bombs
+    global cleared
+    f = open("Minesweeper_Leaderboard.txt", 'r')
+    if f.read() == False:
+        print("No leaderboard data found, creating new save data...")
+        f.close()
+        Headers = "Name, N plays, N wins, N losses, H plays, H wins, H losses"
+        f = open("Minesweeper_Leaderboard.txt", 'w')
+        f.write(Headers)
+        f.close()
+    else:
+        print("\n\nCurrent leaderboard:\n")
+        data = f.read()
+        
+        
 
 # Loops main as a thread
 b = Thread(target=main)
